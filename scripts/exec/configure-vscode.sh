@@ -6,6 +6,8 @@ set -e
 # themselves, so this script only prepares the environment.
 
 CODER_HOME=/home/coder
+SETTINGS_DIR=$CODER_HOME/.local/share/code-server/User
+SETTINGS_FILE=$SETTINGS_DIR/settings.json
 
 # Prepare the working directory for the tutorial project.
 mkdir -p /opt/intersystems
@@ -21,6 +23,22 @@ chmod +x /root/coder
 
 # Default directory for new terminals.
 echo 'cd /opt/intersystems' >> "$CODER_HOME/.bashrc"
+
+# Pre-configure a minimal VS Code: user settings file.
+mkdir -p "$SETTINGS_DIR"
+cat <<'JSON' > "$SETTINGS_FILE"
+{
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "/root/coder",
+      "icon": "terminal-bash"
+    }
+  },
+  "chat.disableAIFeatures": true
+}
+JSON
+chown -R coder:coder "$SETTINGS_DIR"
 
 # Configure git identity so the user can commit later.
 su - coder <<'GIT'
