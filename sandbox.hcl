@@ -39,6 +39,11 @@ resource "container" "vscode" {
 
   command = ["--bind-addr", "0.0.0.0:8080", "--disable-telemetry", "--auth=none"]
 
+  run_as {
+    user  = "1000"
+    group = "1000"
+  }
+
   network {
     id = resource.network.main.meta.id
   }
@@ -53,9 +58,14 @@ resource "container" "vscode" {
   }
 }
 
-# Install the InterSystems extension pack and configure VS Code: settings.
+# Prepare writable code-server data and configure initial VS Code: settings.
 resource "exec" "configure_vscode" {
   target  = resource.container.vscode
   script  = "scripts/exec/configure-vscode.sh"
   timeout = "300s"
+
+  run_as {
+    user  = "0"
+    group = "0"
+  }
 }
