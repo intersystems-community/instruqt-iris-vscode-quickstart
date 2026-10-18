@@ -1,12 +1,20 @@
 #!/bin/bash
 set -e
 
-# Working directory for the tutorial project.
+# The codercom/code-server image runs as the 'coder' user.
+CODER_HOME=/home/coder
+SETTINGS_DIR=$CODER_HOME/.local/share/code-server/User
+SETTINGS_FILE=$SETTINGS_DIR/settings.json
+
+mkdir -p "$SETTINGS_DIR"
+chown -R coder:coder "$SETTINGS_DIR"
+
+# Prepare the working directory for the tutorial project.
 mkdir -p /opt/intersystems
 chown -R coder:coder /opt/intersystems
 chmod gu+s /opt/intersystems
 
-# Make the VS Code: terminal open as the coder user.
+# Make the VS Code: integrated terminal open as the coder user.
 cat <<'SHELL' > /root/coder
 #!/bin/bash
 su - coder -s /bin/bash
@@ -14,16 +22,18 @@ SHELL
 chmod +x /root/coder
 
 # Default directory for new terminals.
-echo 'cd /opt/intersystems' >> /home/coder/.bashrc
+echo 'cd /opt/intersystems' >> "$CODER_HOME/.bashrc"
+
+# Install the core InterSystems extensions.
+# Run as the coder user so extensions land in the correct profile.
+su - coder <<'EOF'
+export PATH="/usr/bin:/bin:$PATH"
+code-server --install-extension intersystems-community.vscode-objectscript --force
+code-server --install-extension intersystems-community.servermanager --force
+code-server --install-extension intersystems.language-server --force
+EOF
 
 # Pre-configure the InterSystems ObjectScript connection and SQLTools.
-SETTINGS_FILE=/home/coder/.local/share/code-server/User/settings.json
-mkdir -p "$(dirname "$SETTINGS_FILE")"
-
-if [ ! -f "$SETTINGS_FILE" ]; then
-  echo '{}' > "$SETTINGS_FILE"
-fi
-
 cat <<'EOF' | jq -s '.[0] + .[1]' "$SETTINGS_FILE" - > "$SETTINGS_FILE.tmp"
 {
   "terminal.integrated.defaultProfile.linux": "bash",

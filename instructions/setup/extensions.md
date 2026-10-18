@@ -6,11 +6,11 @@ InterSystems development in VS Code: is powered by a set of extensions that prov
 
 Open the **Extensions** view in VS Code: (the icon with four squares on the left sidebar) and search for **"InterSystems"**. Install the following extensions if they are not already present:
 
-1. **InterSystems ObjectScript** — ObjectScript language support and IRIS server connection.
-2. **InterSystems Server Manager** — manage multiple IRIS servers and namespaces.
-3. **InterSystems SQLTools** (or the community **SQLTools** driver for IRIS) — run SQL queries against IRIS.
+1. **InterSystems ObjectScript** (`intersystems-community.vscode-objectscript`) — ObjectScript language support and IRIS server connection.
+2. **InterSystems Server Manager** (`intersystems-community.servermanager`) — manage multiple IRIS servers and namespaces.
+3. **InterSystems Language Server** (`intersystems.language-server`) — provides advanced ObjectScript language features.
 
-> **Tip:** The fastest way is to install the **InterSystems ObjectScript Extension Pack**, which includes the extensions above.
+> **Tip:** The fastest way is to install the **InterSystems ObjectScript Extension Pack**, which includes all three extensions above.
 
 ## Verify the installation
 

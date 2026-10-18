@@ -1,6 +1,6 @@
 # Sandbox infrastructure for the VS Code: QuickStart for IRIS Lab.
-# Two containers share a private network: IRIS database and a code-server
-# based VS Code: instance pre-loaded with InterSystems extensions.
+# Two containers share a private network: IRIS database and a plain
+# coder/code-server instance that learners configure from scratch.
 
 resource "network" "main" {
   subnet = "10.0.200.0/24"
@@ -34,7 +34,7 @@ resource "container" "iris" {
 
 resource "container" "vscode" {
   image {
-    name = "caretdev/instruqt-code-server"
+    name = "codercom/code-server"
   }
 
   network {
@@ -51,9 +51,9 @@ resource "container" "vscode" {
   }
 }
 
-# Prepare the working directory and VS Code: settings on the code-server container.
+# Install the InterSystems extension pack and configure VS Code: settings.
 resource "exec" "configure_vscode" {
   target  = resource.container.vscode
   script  = "scripts/exec/configure-vscode.sh"
-  timeout = "120s"
+  timeout = "300s"
 }
