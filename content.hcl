@@ -9,7 +9,7 @@ resource "page" "extensions" {
 
 resource "page" "connection" {
   title = "Connect to IRIS"
-  file  = "instructions/setup/connection.md"
+  file  = "instructions/project/connection.md"
 
   activities = {
     verify_connection = resource.task.verify_connection

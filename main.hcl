@@ -32,20 +32,20 @@ resource "lab" "iris_vscode_quickstart" {
         layout    = resource.layout.vscode
       }
 
-      page "connection" {
-        title     = "Connect to IRIS"
-        reference = resource.page.connection
-        layout    = resource.layout.vscode
-      }
-    }
-
-    chapter "project" {
-      title = "Working with a Project"
-
       page "clone" {
         title     = "Clone the Sample Project"
         reference = resource.page.clone
         layout    = resource.layout.vscode_with_terminal
+      }
+    }
+
+    chapter "project" {
+      title = "Working with the Project"
+
+      page "connection" {
+        title     = "Connect to IRIS"
+        reference = resource.page.connection
+        layout    = resource.layout.vscode
       }
 
       page "edit_compile" {

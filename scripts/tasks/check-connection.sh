@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 
-SETTINGS_FILE=/home/coder/.local/share/code-server/User/settings.json
+SETTINGS_FILE=/opt/intersystems/iris-vscode-quickstart/.vscode/settings.json
 
 if [ ! -f "$SETTINGS_FILE" ]; then
-  echo "VS Code: settings file not found"
+  echo ".vscode/settings.json not found. Create it in the project folder and add objectscript.conn."
   exit 1
 fi
 
@@ -19,7 +19,7 @@ if [ "$host" != "iris" ] || [ "$port" != "52773" ] || [ "$ns" != "USER" ] || [ "
   exit 1
 fi
 
-# The credentials are pre-configured by the lab setup script.
+# The credentials are configured by the user in the project settings.
 username=$(jq -r 'try ."objectscript.conn".username catch null' "$SETTINGS_FILE")
 password=$(jq -r 'try ."objectscript.conn".password catch null' "$SETTINGS_FILE")
 
@@ -28,4 +28,4 @@ if [ "$username" != "_SYSTEM" ] || [ "$password" != "SYS" ]; then
   exit 1
 fi
 
-echo "objectscript.conn is configured."
+echo "objectscript.conn is configured in the project settings."
