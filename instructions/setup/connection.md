@@ -1,16 +1,36 @@
 # Connect VS Code: to IRIS
 
-The InterSystems ObjectScript extension talks to an IRIS server through a connection definition called `objectscript.conn`.
+Now let's configure the connection between VS Code: and the IRIS server.
 
-## Check the connection settings
+## Install the InterSystems Server Manager (if not already installed)
 
-This lab has already configured the connection for you. Open the VS Code: Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and run:
+If you installed the **InterSystems ObjectScript Extension Pack**, the Server Manager is already included. Otherwise, install **InterSystems Server Manager** from the Extensions view.
 
-```text
-Preferences: Open User Settings (JSON)
-```
+## Open the Server Manager
 
-You should see a block similar to:
+1. Click the **InterSystems** icon in the activity bar on the left.
+2. Click the **+** icon to add a new server.
+
+## Add the IRIS server
+
+Fill in the server details:
+
+| Field | Value |
+|---|---|
+| Name | `IRIS` |
+| Host | `iris` |
+| Port | `52773` |
+| Web server | `http` |
+
+## Connect to the USER namespace
+
+1. Expand the new `IRIS` server in the Server Manager tree.
+2. Right-click the `USER` namespace and select **Connect**.
+3. When prompted, enter the credentials:
+   - **Username:** `_SYSTEM`
+   - **Password:** `SYS`
+
+Alternatively, you can configure the connection directly in `settings.json` by opening the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and running **Preferences: Open User Settings (JSON)**, then adding:
 
 ```json
 "objectscript.conn": {
@@ -18,18 +38,12 @@ You should see a block similar to:
   "host": "iris",
   "port": 52773,
   "ns": "USER",
-  "username": "tech",
-  "password": "demo"
+  "username": "_SYSTEM",
+  "password": "SYS"
 }
 ```
 
-## Test the connection
-
-1. Open the **InterSystems** view from the activity bar.
-2. Expand the server tree. You should see the `USER` namespace.
-3. Click the `USER` namespace. VS Code: will connect and show the server-side file system.
-
-If the connection is successful, the status bar at the bottom shows the current namespace and server.
+If the connection is successful, the status bar at the bottom of VS Code: shows the current namespace and server.
 
 Click **Check** to confirm the connection is configured.
 
