@@ -1,0 +1,206 @@
+resource "lab" "iris_vscode_quickstart" {
+  title       = "VS Code: QuickStart for InterSystems IRIS"
+  description = <<-EOT
+    Get productive with InterSystems IRIS development in Visual Studio Code.
+
+    In this hands-on lab you will install and verify the InterSystems ObjectScript
+    Extension Pack, connect VS Code: to a live IRIS instance, pull a sample project
+    from GitHub, edit and compile ObjectScript code, run a method from the editor,
+    step through code with the debugger, and commit your changes with Git.
+  EOT
+
+  settings {
+    timelimit {
+      duration = "1h"
+    }
+
+    idle {
+      enabled = true
+      timeout = "15m"
+    }
+  }
+
+  layout = resource.layout.vscode
+
+  content {
+    chapter "setup" {
+      title = "Setting up VS Code:"
+
+      page "extensions" {
+        title     = "InterSystems Extensions"
+        reference = resource.page.extensions
+      }
+
+      page "connection" {
+        title     = "Connect to IRIS"
+        reference = resource.page.connection
+      }
+    }
+
+    chapter "project" {
+      title = "Working with a Project"
+
+      page "clone" {
+        title     = "Clone the Sample Project"
+        reference = resource.page.clone
+      }
+
+      page "edit_compile" {
+        title     = "Edit and Compile"
+        reference = resource.page.edit_compile
+      }
+
+      page "run" {
+        title     = "Run Code from VS Code:"
+        reference = resource.page.run
+      }
+    }
+
+    chapter "debug_and_git" {
+      title = "Debugging and Source Control"
+
+      page "debug" {
+        title     = "Debug with Breakpoints"
+        reference = resource.page.debug
+      }
+
+      page "commit" {
+        title     = "Commit Changes with Git"
+        reference = resource.page.commit
+      }
+    }
+
+    chapter "finish" {
+      title = "Next Steps"
+
+      page "finish" {
+        title     = "What's Next"
+        reference = resource.page.finish
+      }
+    }
+  }
+}
+
+# -----------------------------------------------------------------------------
+# Tasks
+# -----------------------------------------------------------------------------
+
+resource "task" "verify_extensions" {
+  description = "Verify the InterSystems extensions are installed and active"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "extensions_installed" {
+    description = "InterSystems extensions are present in VS Code:"
+
+    check {
+      script = "scripts/tasks/check-extensions.sh"
+    }
+  }
+}
+
+resource "task" "verify_connection" {
+  description = "Configure and verify the connection to the IRIS server"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "connection_configured" {
+    description = "objectscript.conn points to the IRIS container"
+
+    check {
+      script = "scripts/tasks/check-connection.sh"
+    }
+  }
+}
+
+resource "task" "verify_clone" {
+  description = "Clone the sample project from GitHub"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "project_cloned" {
+    description = "iris-vscode-quickstart repository is present"
+
+    check {
+      script = "scripts/tasks/check-clone.sh"
+    }
+  }
+}
+
+resource "task" "verify_compile" {
+  description = "Make a small code change and compile it"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "class_modified" {
+    description = "Greeter.cls has been edited"
+
+    check {
+      script = "scripts/tasks/check-class-modified.sh"
+    }
+  }
+
+  condition "class_compiled" {
+    description = "VSCodeQuickstart.Greeter is compiled in IRIS"
+
+    check {
+      script = "scripts/tasks/check-class-compiled.sh"
+    }
+  }
+}
+
+resource "task" "verify_run" {
+  description = "Run the sample method from VS Code:"
+
+  config {
+    target = resource.container.iris
+  }
+
+  condition "method_executed" {
+    description = "Run output was recorded"
+
+    check {
+      script = "scripts/tasks/check-run.sh"
+    }
+  }
+}
+
+resource "task" "verify_debug" {
+  description = "Set a breakpoint and start a debugging session"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "debug_configured" {
+    description = "A launch.json debug configuration exists"
+
+    check {
+      script = "scripts/tasks/check-debug.sh"
+    }
+  }
+}
+
+resource "task" "verify_commit" {
+  description = "Commit the change with Git"
+
+  config {
+    target = resource.container.vscode
+  }
+
+  condition "commit_exists" {
+    description = "At least one commit exists in the local repository"
+
+    check {
+      script = "scripts/tasks/check-commit.sh"
+    }
+  }
+}

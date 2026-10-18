@@ -1,0 +1,5 @@
+# Instruqt local state
+.instruqt/
+
+# OS files
+.DS_Store
