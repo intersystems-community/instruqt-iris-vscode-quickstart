@@ -19,7 +19,6 @@ An Instruqt Lab 2.0 tutorial that teaches InterSystems developers how to set up 
 - `layouts.hcl` — UI layouts for different activities.
 - `instructions/` — English markdown content.
 - `scripts/` — setup and task validation scripts.
-- `files/sample-project/` — files for the sample ObjectScript project.
 
 ## Sample project repository
 
@@ -29,12 +28,12 @@ The tutorial instructs learners to clone a separate, minimal ObjectScript projec
 https://github.com/intersystems-community/iris-vscode-quickstart.git
 ```
 
-The contents of `files/sample-project/` should be pushed to that repository before the Lab is published.
+The sample project is maintained as an independent Git repository and is not tracked by this Lab repository. A local checkout may be kept in `files/sample-project/`, which is excluded by `.gitignore`.
 
-The Lab definition files (this directory) are synced to the Instruqt-connected repository, which is independent from the sample project repository.
+The Lab definition files (this directory) are synced to the Instruqt-connected repository.
 
 ## Publishing
 
-1. Push the Lab files to the configured Instruqt-connected repository.
-2. Push the sample project files to `https://github.com/caretdev/iris-vscode-quickstart.git`.
+1. Push sample project changes from its repository to `https://github.com/intersystems-community/iris-vscode-quickstart.git`.
+2. Push the Lab files to the configured Instruqt-connected repository.
 3. Test the Lab with `instruqt lab test`.

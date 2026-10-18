@@ -1,32 +1,24 @@
 # Clone the Sample Project from GitHub
 
-Now that VS Code: is connected to IRIS, let's pull a small sample project from GitHub.
+Now that the InterSystems extensions are installed, let's clone a small sample project from GitHub. You will configure its IRIS connection on the next page.
 
-## Open a terminal in VS Code:
+## Clone the repository with VS Code
 
-1. In VS Code:, select **Terminal → New Terminal**.
-2. Make sure the terminal opens in `/opt/intersystems`.
+1. On the VS Code **Welcome** page, click **Clone Git Repository...**.
+   - If the Welcome page is not visible, open the Command Palette with `Ctrl+Shift+P` / `Cmd+Shift+P` and run **Git: Clone**.
+2. Enter the repository URL:
 
-## Clone the repository
+   ```text
+   https://github.com/intersystems-community/iris-vscode-quickstart.git
+   ```
 
-Run the following command in the terminal:
+3. When VS Code asks where to place the repository, select `/opt/intersystems` as the destination folder.
+4. After cloning finishes, click **Open** when VS Code asks whether to open the cloned repository.
+5. If VS Code asks whether you trust the authors of the files in the folder, click **Yes, I trust the authors**.
 
-```bash
-git clone https://github.com/intersystems-community/iris-vscode-quickstart.git
-```
+VS Code opens `/opt/intersystems/iris-vscode-quickstart`, containing the simple ObjectScript project.
 
-This creates a folder named `iris-vscode-quickstart` with a simple ObjectScript project.
-
-## Open the project
-
-1. In VS Code:, select **File → Open Folder...**.
-2. Navigate to `/opt/intersystems/iris-vscode-quickstart` and open it.
-3. If VS Code: asks whether to trust the authors of the files in the folder, click **Yes, I trust the authors**.
-
-You should now see the project files in the Explorer sidebar, including:
-
-- `src/VSCodeQuickstart/Greeter.cls` — the sample class we will edit.
-- `iris-vscode-quickstart.code-workspace` — the workspace file.
+You should now see `src/VSCodeQuickstart/Greeter.cls`, the sample class we will edit, in the Explorer sidebar.
 
 Click **Check** once the project is cloned and open.
 

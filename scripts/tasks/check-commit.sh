@@ -8,11 +8,11 @@ if [ ! -d "$PROJECT_DIR/.git" ]; then
   exit 1
 fi
 
-commit_count=$(cd "$PROJECT_DIR" && git rev-list --count HEAD 2>/dev/null || echo 0)
+unpushed_count=$(cd "$PROJECT_DIR" && git rev-list --count '@{upstream}..HEAD' 2>/dev/null || echo 0)
 
-if [ "$commit_count" -lt 1 ]; then
-  echo "No commits found. Commit your changes with Git."
+if [ "$unpushed_count" -lt 1 ]; then
+  echo "No learner commit found. Commit your changes with Git."
   exit 1
 fi
 
-echo "At least one commit exists in the repository."
+echo "A new local commit exists in the repository."

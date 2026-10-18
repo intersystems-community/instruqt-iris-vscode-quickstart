@@ -35,7 +35,7 @@ resource "lab" "iris_vscode_quickstart" {
       page "clone" {
         title     = "Clone the Sample Project"
         reference = resource.page.clone
-        layout    = resource.layout.vscode_with_terminal
+        layout    = resource.layout.vscode
       }
     }
 
@@ -205,7 +205,7 @@ resource "task" "verify_commit" {
   }
 
   condition "commit_exists" {
-    description = "At least one commit exists in the local repository"
+    description = "A new commit exists in the local repository"
 
     check {
       script = "scripts/tasks/check-commit.sh"
