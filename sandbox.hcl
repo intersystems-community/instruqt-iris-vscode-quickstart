@@ -37,6 +37,8 @@ resource "container" "vscode" {
     name = "codercom/code-server"
   }
 
+  command = ["--bind-addr", "0.0.0.0:8080", "--disable-telemetry", "--auth=none", "/home/coder"]
+
   network {
     id = resource.network.main.meta.id
   }
