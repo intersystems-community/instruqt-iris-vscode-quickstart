@@ -3,3 +3,7 @@
 
 # OS files
 .DS_Store
+
+# The sample project is maintained as a separate repository.
+# See README.md for the external project URL.
+files/sample-project/

@@ -12,7 +12,7 @@ Now that VS Code: is connected to IRIS, let's pull a small sample project from G
 Run the following command in the terminal:
 
 ```bash
-git clone https://github.com/caretdev/iris-vscode-quickstart.git
+git clone https://github.com/intersystems-community/iris-vscode-quickstart.git
 ```
 
 This creates a folder named `iris-vscode-quickstart` with a simple ObjectScript project.

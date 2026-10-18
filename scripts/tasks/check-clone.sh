@@ -14,8 +14,8 @@ if [ ! -d "$PROJECT_DIR/.git" ]; then
 fi
 
 remote=$(cd "$PROJECT_DIR" && git remote get-url origin 2>/dev/null || true)
-if [[ ! "$remote" =~ github.com ]]; then
-  echo "The repository origin is not pointing to GitHub: $remote"
+if [[ ! "$remote" =~ github.com/intersystems-community/iris-vscode-quickstart ]]; then
+  echo "The repository origin is not pointing to the expected GitHub repository: $remote"
   exit 1
 fi
 

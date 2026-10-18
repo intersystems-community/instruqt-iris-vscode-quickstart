@@ -23,13 +23,15 @@ An Instruqt Lab 2.0 tutorial that teaches InterSystems developers how to set up 
 
 ## Sample project repository
 
-The tutorial instructs learners to clone:
+The tutorial instructs learners to clone a separate, minimal ObjectScript project:
 
 ```text
-https://github.com/caretdev/iris-vscode-quickstart.git
+https://github.com/intersystems-community/iris-vscode-quickstart.git
 ```
 
 The contents of `files/sample-project/` should be pushed to that repository before the Lab is published.
+
+The Lab definition files (this directory) are synced to the Instruqt-connected repository, which is independent from the sample project repository.
 
 ## Publishing
 
