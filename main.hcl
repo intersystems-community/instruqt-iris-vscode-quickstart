@@ -20,7 +20,7 @@ resource "lab" "iris_vscode_quickstart" {
     }
   }
 
-  layout = resource.layout.vscode_empty
+  layout = resource.layout.vscode
 
   content {
     chapter "setup" {
@@ -29,13 +29,13 @@ resource "lab" "iris_vscode_quickstart" {
       page "extensions" {
         title     = "InterSystems Extensions"
         reference = resource.page.extensions
-        layout    = resource.layout.vscode_empty
+        layout    = resource.layout.vscode
       }
 
       page "connection" {
         title     = "Connect to IRIS"
         reference = resource.page.connection
-        layout    = resource.layout.vscode_empty
+        layout    = resource.layout.vscode
       }
     }
 
@@ -45,19 +45,19 @@ resource "lab" "iris_vscode_quickstart" {
       page "clone" {
         title     = "Clone the Sample Project"
         reference = resource.page.clone
-        layout    = resource.layout.vscode_empty_with_terminal
+        layout    = resource.layout.vscode_with_terminal
       }
 
       page "edit_compile" {
         title     = "Edit and Compile"
         reference = resource.page.edit_compile
-        layout    = resource.layout.vscode_project
+        layout    = resource.layout.vscode
       }
 
       page "run" {
         title     = "Run Code from VS Code:"
         reference = resource.page.run
-        layout    = resource.layout.vscode_project
+        layout    = resource.layout.vscode
       }
     }
 
@@ -67,13 +67,13 @@ resource "lab" "iris_vscode_quickstart" {
       page "debug" {
         title     = "Debug with Breakpoints"
         reference = resource.page.debug
-        layout    = resource.layout.vscode_project
+        layout    = resource.layout.vscode
       }
 
       page "commit" {
         title     = "Commit Changes with Git"
         reference = resource.page.commit
-        layout    = resource.layout.vscode_project_with_terminal
+        layout    = resource.layout.vscode_with_terminal
       }
     }
 
