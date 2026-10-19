@@ -2,15 +2,14 @@
 set -e
 
 # Check that VSCodeQuickstart.Greeter is compiled in the USER namespace.
-result=$(iris session iris -U USER <<'IRIS'
+if iris session iris -U USER <<'IRIS'
 set exists=##class(%Dictionary.CompiledClass).%ExistsId("VSCodeQuickstart.Greeter")
-write exists,!
+if 'exists do $zu(4, $job, 1)
+halt
 IRIS
-)
-
-if [ "$result" != "1" ]; then
+then
+  echo "VSCodeQuickstart.Greeter is compiled."
+else
   echo "VSCodeQuickstart.Greeter is not compiled in IRIS."
   exit 1
 fi
-
-echo "VSCodeQuickstart.Greeter is compiled."

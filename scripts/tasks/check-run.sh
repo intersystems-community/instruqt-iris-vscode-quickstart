@@ -2,18 +2,13 @@
 set -e
 
 # The Run method sets ^VSCodeQuickstart.RunCompleted when executed.
-result=$(iris session iris -U USER <<'IRIS'
-if $DATA(^VSCodeQuickstart.RunCompleted) {
-    write 1,!
-} else {
-    write 0,!
-}
+if iris session iris -U USER <<'IRIS'
+if '$DATA(^VSCodeQuickstart.RunCompleted) do $zu(4, $job, 1)
+halt
 IRIS
-)
-
-if [ "$result" != "1" ]; then
+then
+  echo "Run method executed successfully."
+else
   echo "The Run method has not been executed yet."
   exit 1
 fi
-
-echo "Run method executed successfully."
