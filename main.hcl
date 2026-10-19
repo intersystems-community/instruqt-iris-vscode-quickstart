@@ -105,6 +105,7 @@ resource "task" "verify_extensions" {
 
     check {
       script = "scripts/tasks/check-extensions.sh"
+      failure_message = "Install the InterSystems ObjectScript Extension Pack or the three extensions above."
     }
   }
 }
