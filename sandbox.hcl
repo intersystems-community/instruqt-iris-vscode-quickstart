@@ -8,7 +8,7 @@ resource "network" "main" {
 
 resource "container" "iris" {
   image {
-    name = "intersystemsdc/iris-community"
+    name = "containers.intersystems.com/intersystems/iris-community:latest-em"
   }
 
   network {
