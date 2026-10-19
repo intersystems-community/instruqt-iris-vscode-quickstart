@@ -26,6 +26,7 @@ fi
 
 cat <<'JSON' > "$SETTINGS_FILE"
 {
+  "git.defaultCloneDirectory": "/opt/intersystems",
   "terminal.integrated.defaultProfile.linux": "bash",
   "terminal.integrated.profiles.linux": {
     "bash": {
