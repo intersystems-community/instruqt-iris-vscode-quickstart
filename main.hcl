@@ -166,6 +166,8 @@ resource "task" "verify_compile" {
 
   config {
     target = resource.container.iris
+    user   = "irisowner"
+    group  = "irisowner"
   }
 
   condition "class_compiled" {
@@ -183,6 +185,8 @@ resource "task" "verify_run" {
 
   config {
     target = resource.container.iris
+    user   = "irisowner"
+    group  = "irisowner"
   }
 
   condition "method_executed" {
