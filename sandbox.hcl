@@ -11,24 +11,43 @@ resource "container" "iris" {
     name = "intersystemsdc/iris-community"
   }
 
-  entrypoint = ["/tini", "--", "su", "-", "irisowner", "-c", "/iris-main"]
-
   network {
     id = resource.network.main.meta.id
   }
 
   port {
-    local = 52773
-    host  = 52773
+    local    = 52773
+    host     = 52773
+    protocol = "tcp"
   }
 
   port {
-    local = 1972
-    host  = 1972
+    local    = 1972
+    host     = 1972
+    protocol = "tcp"
   }
 
   resources {
     memory = 2048
+  }
+
+  health_check {
+    timeout = "5s"
+
+    exec {
+      script = "/irisHealth.sh"
+    }
+
+    http {
+      path   = "/csp/user/cache_status.cxw"
+      port   = 52773
+      scheme = "http"
+    }
+  }
+
+  run_as {
+    group = "51773"
+    user  = "51773"
   }
 }
 
