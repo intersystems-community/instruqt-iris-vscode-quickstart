@@ -31,20 +31,6 @@ resource "container" "iris" {
     memory = 2048
   }
 
-  health_check {
-    timeout = "5s"
-
-    exec {
-      script = "/irisHealth.sh"
-    }
-
-    http {
-      path   = "/csp/user/cache_status.cxw"
-      port   = 52773
-      scheme = "http"
-    }
-  }
-
   run_as {
     group = "51773"
     user  = "51773"
