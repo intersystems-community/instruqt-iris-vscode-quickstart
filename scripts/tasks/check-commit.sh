@@ -8,7 +8,7 @@ if [ ! -d "$PROJECT_DIR/.git" ]; then
   exit 1
 fi
 
-unpushed_count=$(cd "$PROJECT_DIR" && git rev-list --count '@{upstream}..HEAD' 2>/dev/null || echo 0)
+unpushed_count=$(git -c safe.directory="$PROJECT_DIR" -C "$PROJECT_DIR" rev-list --count '@{upstream}..HEAD' 2>/dev/null || echo 0)
 
 if [ "$unpushed_count" -lt 1 ]; then
   echo "No learner commit found. Commit your changes with Git."
