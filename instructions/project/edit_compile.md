@@ -28,7 +28,9 @@ Change the greeting message. For example:
 set message = "Hello from VS Code:, "_name_"!"
 ```
 
-Save the file (`Ctrl+S` / `Cmd+S`).
+Save the file (`Ctrl+S` / `Cmd+S`), then click **Check** to verify the edit.
+
+<instruqt-task id="verify_edit"></instruqt-task>
 
 ## Compile the class
 
@@ -42,6 +44,6 @@ from the Command Palette.
 
 Watch the status bar at the bottom of VS Code:. You should see a message confirming that the class compiled successfully. If there is a syntax error, the Problems panel will show the details.
 
-Click **Check** to verify the class was edited and compiled.
+Click **Check** to verify that the class exists in the IRIS USER namespace after compilation.
 
 <instruqt-task id="verify_compile"></instruqt-task>

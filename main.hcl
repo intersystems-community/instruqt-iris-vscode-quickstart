@@ -29,13 +29,13 @@ resource "lab" "iris_vscode_quickstart" {
       page "extensions" {
         title     = "InterSystems Extensions"
         reference = resource.page.extensions
-        layout    = resource.layout.vscode_with_iris
+        layout    = resource.layout.vscode
       }
 
       page "clone" {
         title     = "Clone the Sample Project"
         reference = resource.page.clone
-        layout    = resource.layout.vscode_with_iris
+        layout    = resource.layout.vscode
       }
     }
 
@@ -121,7 +121,8 @@ resource "task" "verify_connection" {
     description = "objectscript.conn points to the IRIS container"
 
     check {
-      script = "scripts/tasks/check-connection.sh"
+      script          = "scripts/tasks/check-connection.sh"
+      failure_message = "Create .vscode/settings.json in the cloned project and configure objectscript.conn with the IRIS connection values shown above."
     }
   }
 }
@@ -137,13 +138,14 @@ resource "task" "verify_clone" {
     description = "iris-vscode-quickstart repository is present"
 
     check {
-      script = "scripts/tasks/check-clone.sh"
+      script          = "scripts/tasks/check-clone.sh"
+      failure_message = "Clone the intersystems-community/iris-vscode-quickstart repository into /opt/intersystems and open it in VS Code."
     }
   }
 }
 
-resource "task" "verify_compile" {
-  description = "Make a small code change and compile it"
+resource "task" "verify_edit" {
+  description = "Make a small change to the ObjectScript class"
 
   config {
     target = resource.container.vscode
@@ -153,15 +155,25 @@ resource "task" "verify_compile" {
     description = "Greeter.cls has been edited"
 
     check {
-      script = "scripts/tasks/check-class-modified.sh"
+      script          = "scripts/tasks/check-class-modified.sh"
+      failure_message = "Edit the greeting in src/VSCodeQuickstart/Greeter.cls before checking this task."
     }
+  }
+}
+
+resource "task" "verify_compile" {
+  description = "Compile the ObjectScript class in IRIS"
+
+  config {
+    target = resource.container.iris
   }
 
   condition "class_compiled" {
     description = "VSCodeQuickstart.Greeter is compiled in IRIS"
 
     check {
-      script = "scripts/tasks/check-class-compiled.sh"
+      script          = "scripts/tasks/check-class-compiled.sh"
+      failure_message = "Compile VSCodeQuickstart.Greeter in the USER namespace and verify that VS Code reports a successful compilation."
     }
   }
 }
@@ -177,7 +189,8 @@ resource "task" "verify_run" {
     description = "Run output was recorded"
 
     check {
-      script = "scripts/tasks/check-run.sh"
+      script          = "scripts/tasks/check-run.sh"
+      failure_message = "Run the sample method as described above before checking this task."
     }
   }
 }
@@ -193,7 +206,8 @@ resource "task" "verify_debug" {
     description = "A launch.json debug configuration exists"
 
     check {
-      script = "scripts/tasks/check-debug.sh"
+      script          = "scripts/tasks/check-debug.sh"
+      failure_message = "Create .vscode/launch.json and configure the ObjectScript debug session as described above."
     }
   }
 }
@@ -209,7 +223,8 @@ resource "task" "verify_commit" {
     description = "A new commit exists in the local repository"
 
     check {
-      script = "scripts/tasks/check-commit.sh"
+      script          = "scripts/tasks/check-commit.sh"
+      failure_message = "Stage your changes and create a new local Git commit before checking this task."
     }
   }
 }

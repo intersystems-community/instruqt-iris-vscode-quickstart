@@ -30,6 +30,7 @@ resource "page" "edit_compile" {
   file  = "instructions/project/edit_compile.md"
 
   activities = {
+    verify_edit    = resource.task.verify_edit
     verify_compile = resource.task.verify_compile
   }
 }
