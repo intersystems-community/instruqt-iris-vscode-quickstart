@@ -47,5 +47,9 @@ resource "layout" "vscode_with_iris" {
       target = resource.service.iris
       title  = "IRIS Portal"
     }
+    tab "terminal" {
+      target = resource.terminal.iris
+      title  = "Terminal"
+    }
   }
 }
