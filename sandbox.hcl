@@ -74,3 +74,15 @@ resource "exec" "configure_vscode" {
     group = "0"
   }
 }
+
+# Configure IRIS with default credentials and security settings.
+resource "exec" "configure_iris" {
+  target  = resource.container.iris
+  script  = "scripts/exec/configure-iris.sh"
+  timeout = "300s"
+
+  run_as {
+    user  = "0"
+    group = "0"
+  }
+}
