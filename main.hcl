@@ -29,13 +29,13 @@ resource "lab" "iris_vscode_quickstart" {
       page "extensions" {
         title     = "InterSystems Extensions"
         reference = resource.page.extensions
-        layout    = resource.layout.vscode
+        layout    = resource.layout.vscode_with_iris
       }
 
       page "clone" {
         title     = "Clone the Sample Project"
         reference = resource.page.clone
-        layout    = resource.layout.vscode
+        layout    = resource.layout.vscode_with_iris
       }
     }
 
