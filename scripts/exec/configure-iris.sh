@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 cat <<'EOF' > /tmp/ZAUTHENTICATE.mac
 ROUTINE ZAUTHENTICATE
 ZAUTHENTICATE(ServiceName, Namespace, Username, Password, Credentials, Properties) PUBLIC {
@@ -34,7 +36,7 @@ EOF
 su - irisowner -s /bin/bash <<'IRISOWNER'
 set -e
 
-/usr/irissys/dev/Cloud/ICM/waitISC.sh
+/usr/irissys/dev/Cloud/ICM/waitReady.sh
 
 cat <<'EOF' | iris session iris -U%SYS
 do ##class(%SYSTEM.OBJ).Load("/tmp/ZAUTHENTICATE.mac","ck")
