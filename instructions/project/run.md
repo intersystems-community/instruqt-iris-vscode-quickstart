@@ -1,29 +1,46 @@
-# Run Code from VS Code:
+# Run Code from VS Code
 
-You can run ObjectScript methods from VS Code: without leaving the editor.
+You can run ObjectScript methods without leaving VS Code by using the terminal provided by the ObjectScript extension.
 
-## Run the sample method
+## Open an ObjectScript terminal
 
-Open `src/VSCodeQuickstart/Greeter.cls` if it is not already open.
+1. Open the Command Palette with `Ctrl+Shift+P` / `Cmd+Shift+P`.
+2. Run **ObjectScript: Launch Lite Terminal**.
 
-Place your cursor inside the `Run` ClassMethod, then open the Command Palette and run:
+A terminal connected to the IRIS `USER` namespace opens in the bottom panel. Wait until you see the `USER>` prompt.
 
-```text
-ObjectScript: Run Current Method
+## Copy the method invocation
+
+1. Open `src/VSCodeQuickstart/Greeter.cls` if it is not already open.
+2. Find the `Run` ClassMethod.
+3. Click the **Copy Invocation** CodeLens displayed above the method.
+
+VS Code copies the following invocation to the clipboard:
+
+```objectscript
+##class(VSCodeQuickstart.Greeter).Run()
 ```
 
-Alternatively, right-click inside the method and choose **Run Current Method**.
+## Run the method
 
-## What you should see
+At the `USER>` prompt in the Lite Terminal:
 
-The **Output** panel opens at the bottom of VS Code: and shows the result of the method:
+1. Type `do` followed by a space.
+2. Paste the copied invocation.
+3. Press **Enter**.
 
-```text
-Hello from VS Code:, IRIS!
+The complete command should look like this:
+
+```objectscript
+do ##class(VSCodeQuickstart.Greeter).Run()
 ```
 
-If the output panel does not open automatically, select **View → Output** and choose **ObjectScript** from the dropdown.
+The terminal displays the greeting returned by the edited code, for example:
 
-Click **Check** once you see the greeting output.
+```text
+Hello from VS Code, IRIS!
+```
+
+Click **Check** once the command has completed and the greeting is visible.
 
 <instruqt-task id="verify_run"></instruqt-task>

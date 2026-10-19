@@ -29,7 +29,7 @@ A `.vscode/launch.json` file is created. It should look similar to:
 Open `src/VSCodeQuickstart/Greeter.cls` and click in the left margin next to the line:
 
 ```objectscript
-set message = "Hello from VS Code:, "_name_"!"
+set message = "Hello from VS Code, "_name_"!"
 ```
 
 A red dot appears, indicating a breakpoint.

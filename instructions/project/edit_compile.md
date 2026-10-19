@@ -25,7 +25,7 @@ ClassMethod Greet(name As %String = "World") As %String
 Change the greeting message. For example:
 
 ```objectscript
-set message = "Hello from VS Code:, "_name_"!"
+set message = "Hello from VS Code, "_name_"!"
 ```
 
 Save the file (`Ctrl+S` / `Cmd+S`), then click **Check** to verify the edit.
