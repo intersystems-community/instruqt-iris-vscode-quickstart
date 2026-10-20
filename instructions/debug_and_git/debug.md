@@ -10,6 +10,8 @@ Open `src/VSCodeQuickstart/Greeter.cls` and click in the left margin next to the
 set message = "Hello from VS Code, "_name_"!"
 ```
 
+
+
 A red dot appears, indicating a breakpoint.
 
 ## Start debugging with CodeLens
@@ -32,14 +34,17 @@ Variables shown during a breakpoint are editable:
 2. Double-click the value and change it to `Debugger`.
 3. Press `F5` or click **Continue** on the debug toolbar.
 
+![DebuggerChangedVariable.png](assets/DebuggerChangedVariable.png)
+
 Execution resumes, the greeting is built with your new value, and the debug console shows the changed output:
 
-```text
-Hello from VS Code, Debugger!
-```
+![DebugConsole.png](assets/DebugConsole.png)
 
 This is the key idea: with the ObjectScript debugger you can not only inspect but also modify live variables mid-execution.
 
 Click **Check** once the debug session has completed.
 
 <instruqt-task id="verify_debug"></instruqt-task>
+
+
+

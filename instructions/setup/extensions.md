@@ -12,9 +12,11 @@ Open the **Extensions** view in VS Code: (the icon with four squares on the left
 
 > **Tip:** The fastest way is to install the **InterSystems ObjectScript Extension Pack**, which includes all three extensions above.
 
+![Extensions.png](assets/Extensions.png)
+
 ## Trust the publishers
 
-When you install the pack, VS Code: shows a dialog asking whether you trust the publishers `intersystems-community`, `intersystems`, and others. Click **Trust Publishers & Install** to continue. This permission is required for the extensions to function.
+When you install the pack, VS Code: shows a dialog asking whether you trust the publishers `intersystems-community`, `intersystems`, and others. Click **Trust Publishers &amp; Install** to continue. This permission is required for the extensions to function.
 
 ## Verify the installation
 
@@ -23,3 +25,6 @@ After installation, the InterSystems icon should appear in the activity bar on t
 Click **Check** to verify that the required extensions are installed.
 
 <instruqt-task id="verify_extensions"></instruqt-task>
+
+
+

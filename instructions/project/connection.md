@@ -30,6 +30,8 @@ Paste the following into `.vscode/settings.json`:
 }
 ```
 
+
+
 ## Verify the connection
 
 1. Save `settings.json` (`Ctrl+S` / `Cmd+S`).
@@ -37,8 +39,15 @@ Paste the following into `.vscode/settings.json`:
 3. Expand the server tree. You should see the `USER` namespace.
 4. Click the `USER` namespace. VS Code: will connect and show the server-side file system.
 
+![VSCode_Connected.png](assets/VSCode_Connected.png)
+
 If the connection is successful, the status bar at the bottom of VS Code: shows the current namespace and server.
+
+
 
 Click **Check** to confirm the connection is configured.
 
 <instruqt-task id="verify_connection"></instruqt-task>
+
+
+
