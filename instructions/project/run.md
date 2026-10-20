@@ -7,6 +7,12 @@ You can run ObjectScript methods without leaving VS Code by using the terminal p
 1. Open the Command Palette with `Ctrl+Shift+P` / `Cmd+Shift+P`.
 2. Run **ObjectScript: Launch Lite Terminal**.
 
+Opening a terminal requires VS Code to execute code, so it may show the **Workspace Trust** dialog:
+
+> Do you trust the authors of the files in this folder?
+
+Click **Yes, I trust the authors** to allow the terminal to start. If you selected "No" earlier when opening the cloned folder, open the Command Palette and run **Workspaces: Manage Workspace Trust** to enable full functionality.
+
 A terminal connected to the IRIS `USER` namespace opens in the bottom panel. Wait until you see the `USER>` prompt.
 
 ## Copy the method invocation

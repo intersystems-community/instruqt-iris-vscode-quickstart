@@ -34,15 +34,16 @@ Save the file (`Ctrl+S` / `Cmd+S`), then click **Check** to verify the edit.
 
 ## Compile the class
 
-Right-click on `Greeter.cls` in the Explorer and select **Compile**. You can also run:
+When the ObjectScript extension has an active connection to IRIS, saving the class is enough — VS Code automatically compiles it on the server.
 
-```text
-ObjectScript: Compile
-```
+While compiling, VS Code briefly shows a notification. If compilation succeeds, the notification simply confirms it; if there is an error, a message describing the failure is displayed.
 
-from the Command Palette.
+For the full compiler output:
 
-Watch the status bar at the bottom of VS Code:. You should see a message confirming that the class compiled successfully. If there is a syntax error, the Problems panel will show the details.
+1. Open the **Output** panel at the bottom of VS Code (**View → Output** if it is hidden).
+2. Select **ObjectScript** from the source dropdown in the top-right of the panel.
+
+The Output panel shows all compilation messages and any errors returned by IRIS.
 
 Click **Check** to verify that the class exists in the IRIS USER namespace after compilation.
 
