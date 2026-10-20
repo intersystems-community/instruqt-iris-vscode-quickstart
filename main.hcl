@@ -200,18 +200,20 @@ resource "task" "verify_run" {
 }
 
 resource "task" "verify_debug" {
-  description = "Set a breakpoint and start a debugging session"
+  description = "Debug the method with a breakpoint and change a variable"
 
   config {
-    target = resource.container.vscode
+    target = resource.container.iris
+    user   = "irisowner"
+    group  = "irisowner"
   }
 
-  condition "debug_configured" {
-    description = "A launch.json debug configuration exists"
+  condition "variable_modified" {
+    description = "The greeting was modified during debugging"
 
     check {
       script          = "scripts/tasks/check-debug.sh"
-      failure_message = "Create .vscode/launch.json and configure the ObjectScript debug session as described above."
+      failure_message = "Set a breakpoint in Greet, click the Debug CodeLens above Run, change the name variable to \"Debugger\" in the Variables panel, and continue execution."
     }
   }
 }
