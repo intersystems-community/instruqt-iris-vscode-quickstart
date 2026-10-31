@@ -1,11 +1,11 @@
 # VS Code: QuickStart for InterSystems IRIS
 
-An Instruqt Lab 2.0 tutorial that teaches InterSystems developers how to set up VS Code: for IRIS development.
+An Instruqt Lab 2.0 tutorial that teaches InterSystems developers how to set up VS Code for IRIS development.
 
 ## Learning objectives
 
 - Install and verify the InterSystems ObjectScript Extension Pack.
-- Connect VS Code: to a live IRIS server.
+- Connect VS Code to a live IRIS server.
 - Pull a sample project from GitHub.
 - Edit, compile, and run ObjectScript code from the editor.
 - Debug code with breakpoints.
@@ -14,7 +14,7 @@ An Instruqt Lab 2.0 tutorial that teaches InterSystems developers how to set up 
 ## Lab structure
 
 - `main.hcl` — lab metadata, chapters, pages, and tasks.
-- `sandbox.hcl` — IRIS and VS Code:/code-server containers.
+- `sandbox.hcl` — IRIS and VS Code/code-server containers.
 - `tabs.hcl` — service and terminal tabs.
 - `layouts.hcl` — UI layouts for different activities.
 - `instructions/` — English markdown content.

@@ -1,10 +1,10 @@
-# InterSystems Extensions for VS Code:
+# InterSystems Extensions for VS Code
 
-InterSystems development in VS Code: is powered by a set of extensions that provide syntax highlighting, IntelliSense, server-side editing, compilation, and debugging.
+InterSystems development in VS Code is powered by a set of extensions that provide syntax highlighting, IntelliSense, server-side editing, compilation, and debugging.
 
 ## Install the extensions
 
-Open the **Extensions** view in VS Code: (the icon with four squares on the left sidebar) and search for **"InterSystems"**. Install the following extensions:
+Open the **Extensions** view in VS Code (the icon with four squares on the left sidebar) and search for **"InterSystems ObjectScript"**. Install the following extensions:
 
 1. **InterSystems ObjectScript** (`intersystems-community.vscode-objectscript`) — ObjectScript language support and IRIS server connection.
 2. **InterSystems Server Manager** (`intersystems-community.servermanager`) — manage multiple IRIS servers and namespaces.
@@ -16,7 +16,7 @@ Open the **Extensions** view in VS Code: (the icon with four squares on the left
 
 ## Trust the publishers
 
-When you install the pack, VS Code: shows a dialog asking whether you trust the publishers `intersystems-community`, `intersystems`, and others. Click **Trust Publishers &amp; Install** to continue. This permission is required for the extensions to function.
+When you install the pack, VS Code shows a dialog asking whether you trust the publishers `intersystems-community`, `intersystems`, and others. Click **Trust Publishers &amp; Install** to continue. This permission is required for the extensions to function.
 
 ## Verify the installation
 

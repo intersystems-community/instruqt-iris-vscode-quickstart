@@ -1,6 +1,6 @@
 # Edit and Compile ObjectScript Code
 
-Let's make a small change to the sample class and compile it directly from VS Code:.
+Let's make a small change to the sample class and compile it directly from VS Code.
 
 ## Open the sample class
 

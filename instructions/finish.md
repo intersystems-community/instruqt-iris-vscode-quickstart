@@ -1,11 +1,11 @@
 # What's Next
 
-You now have a working VS Code: setup for InterSystems IRIS development.
+You now have a working VS Code setup for InterSystems IRIS development.
 
 In this lab you learned how to:
 
 - Install and verify the InterSystems ObjectScript Extension Pack.
-- Connect VS Code: to a live IRIS server.
+- Connect VS Code to a live IRIS server.
 - Clone an ObjectScript project from GitHub.
 - Edit, compile, and run ObjectScript code from the editor.
 - Debug code with breakpoints.

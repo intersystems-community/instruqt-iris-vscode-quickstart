@@ -4,7 +4,7 @@ resource "lab" "iris_vscode_quickstart" {
     Get productive with InterSystems IRIS development in Visual Studio Code.
     
     In this hands-on lab you will install and verify the InterSystems ObjectScript
-    Extension Pack, connect VS Code: to a live IRIS instance, pull a sample project
+    Extension Pack, connect VS Code to a live IRIS instance, pull a sample project
     from GitHub, edit and compile ObjectScript code, run a method from the editor,
     step through code with the debugger, and commit your changes with Git.
   EOT
@@ -24,7 +24,7 @@ resource "lab" "iris_vscode_quickstart" {
 
   content {
     chapter "setup" {
-      title = "Setting up VS Code:"
+      title = "Setting up VS Code"
 
       page "extensions" {
         title     = "InterSystems Extensions"
@@ -55,7 +55,7 @@ resource "lab" "iris_vscode_quickstart" {
       }
 
       page "run" {
-        title     = "Run Code from VS Code:"
+        title     = "Run Code from VS Code"
         reference = resource.page.run
         layout    = resource.layout.vscode
       }
@@ -101,7 +101,7 @@ resource "task" "verify_extensions" {
   }
 
   condition "extensions_installed" {
-    description = "InterSystems extensions are present in VS Code:"
+    description = "InterSystems extensions are present in VS Code"
 
     check {
       script          = "scripts/tasks/check-extensions.sh"
@@ -181,7 +181,7 @@ resource "task" "verify_compile" {
 }
 
 resource "task" "verify_run" {
-  description = "Run the sample method from VS Code:"
+  description = "Run the sample method from VS Code"
 
   config {
     target = resource.container.iris

@@ -36,7 +36,7 @@ resource "page" "edit_compile" {
 }
 
 resource "page" "run" {
-  title = "Run Code from VS Code:"
+  title = "Run Code from VS Code"
   file  = "instructions/project/run.md"
 
   activities = {

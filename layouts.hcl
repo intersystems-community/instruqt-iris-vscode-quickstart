@@ -13,7 +13,7 @@ resource "layout" "vscode" {
   column {
     tab "vscode" {
       target = resource.service.vscode
-      title  = "VS Code:"
+      title  = "VS Code"
     }
   }
 }
@@ -25,7 +25,7 @@ resource "layout" "vscode_with_terminal" {
   column {
     tab "vscode" {
       target = resource.service.vscode
-      title  = "VS Code:"
+      title  = "VS Code"
     }
     tab "terminal" {
       target = resource.terminal.vscode
@@ -41,7 +41,7 @@ resource "layout" "vscode_with_iris" {
   column {
     tab "vscode" {
       target = resource.service.vscode
-      title  = "VS Code:"
+      title  = "VS Code"
     }
     tab "iris" {
       target = resource.service.iris

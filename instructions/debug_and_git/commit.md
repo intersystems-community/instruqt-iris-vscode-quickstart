@@ -4,7 +4,7 @@ The final step is to save your work in Git.
 
 ## Stage the changed file
 
-In VS Code:, open the **Source Control** view from the activity bar (or press `Ctrl+Shift+G` / `Cmd+Shift+G`).
+In VS Code, open the **Source Control** view from the activity bar (or press `Ctrl+Shift+G` / `Cmd+Shift+G`).
 
 You should see `Greeter.cls` listed under **Changes**. Hover over the file and click the **+** icon to stage it.
 

@@ -38,10 +38,6 @@ cat <<'JSON' > "$SETTINGS_FILE"
 }
 JSON
 
-if ! grep -qxF 'cd /opt/intersystems' "$HOME/.bashrc"; then
-  echo 'cd /opt/intersystems' >> "$HOME/.bashrc"
-fi
-
 git config --global user.email "developer@example.com"
 git config --global user.name "IRIS Developer"
 

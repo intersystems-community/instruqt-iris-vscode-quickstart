@@ -63,7 +63,7 @@ resource "container" "vscode" {
   }
 }
 
-# Prepare writable code-server data and configure initial VS Code: settings.
+# Prepare writable code-server data and configure initial VS Code settings.
 resource "exec" "configure_vscode" {
   target  = resource.container.vscode
   script  = "scripts/exec/configure-vscode.sh"
