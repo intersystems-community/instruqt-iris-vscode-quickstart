@@ -6,11 +6,7 @@ The InterSystems ObjectScript extension can debug server-side code directly from
 
 Open `src/VSCodeQuickstart/Greeter.cls` and click in the left margin next to the line inside `Greet`:
 
-```objectscript
-set message = "Hello from VS Code, "_name_"!"
-```
-
-
+![BreakPoint.png](assets/BreakPoint.png)
 
 A red dot appears, indicating a breakpoint.
 
