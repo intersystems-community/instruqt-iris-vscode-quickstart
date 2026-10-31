@@ -20,7 +20,7 @@ Click the **Commit** checkmark icon, or press `Ctrl+Enter` / `Cmd+Enter`.
 
 ## Verify the commit
 
-Open the integrated terminal and run:
+Open the integrated terminal (Ctrl+Shift+C/Cmd+Shift+C) and run:
 
 ```bash
 git log --oneline

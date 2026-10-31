@@ -27,7 +27,7 @@ In the **Run and Debug** sidebar you can see:
 Variables shown during a breakpoint are editable:
 
 1. In the **Variables** section, find `name` (its current value is `"IRIS"`).
-2. Double-click the value and change it to `Debugger`.
+2. Double-click the value and change it to `"Debugger"` (include the quotes).
 3. Press `F5` or click **Continue** on the debug toolbar.
 
 ![DebuggerChangedVariable.png](assets/DebuggerChangedVariable.png)
