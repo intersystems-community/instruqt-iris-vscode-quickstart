@@ -30,6 +30,12 @@ Paste the following into `.vscode/settings.json`:
 }
 ```
 
+### Where:
+
+- `host`: The hostname of the IRIS, in this lab it is `iris`.
+- `port`: The default IRIS management port, `52773`.
+- `ns`: The default namespace for the lab, `USER`.
+- `username`/`password`: Default credentials for IRIS, `_SYSTEM` and `SYS`.
 
 
 ## Verify the connection
@@ -38,10 +44,10 @@ Paste the following into `.vscode/settings.json`:
 2. Open the **InterSystems** view from the activity bar on the left-hand side.
 3. In the lower-left Explorer panel, you should see the classes, routines and other files in the USER namespace.
 
-![VSCode_Connected.png](assets/VSCode_Connected.png)
 
 If the connection is successful, the status bar at the bottom of VS Code shows the current namespace and server.
 
+![VSCode_Connected.png](assets/VSCode_Connected.png)
 
 
 Click **Check** to confirm the connection is configured.
