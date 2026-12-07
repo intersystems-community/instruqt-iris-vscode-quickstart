@@ -12,13 +12,13 @@ A red dot appears, indicating a breakpoint.
 
 ## Start debugging with CodeLens
 
-Above the `Run` ClassMethod, click the **Debug** CodeLens.
+Above the ClassMethod `Run`, click the **Debug** CodeLens.
 
 The debugger starts immediately: it attaches to IRIS, invokes `##class(VSCodeQuickstart.Greeter).Run()`, and execution pauses at your breakpoint inside `Greet`.
 
 In the **Run and Debug** sidebar you can see:
 
-- **Variables** — local variables such as `name` and `message` at the moment the breakpoint was hit.
+- **Variables** — local variables such as `name` at the moment the breakpoint was hit.
 - **Watch** — expressions evaluated in the paused context.
 - **Call Stack** — how execution reached `Greet` from `Run`.
 
